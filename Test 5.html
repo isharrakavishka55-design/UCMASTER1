@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Adjusted container width for better mobile margin */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0; /* Remove default padding to let inner elements handle it */
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        /* Item styling for all levels of navigation */
+        .nav-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+            color: #1f2937;
+        }
+        .nav-item:hover {
+            background-color: #f9fafb;
+        }
+        .nav-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tab-button.active {
+            background-color: #3b82f6; /* Blue 500 */
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.5);
+        }
+        .level-button.active {
+            background-color: #e5e7eb;
+            font-weight: 600;
+            border: 1px solid #d1d5db;
+        }
+        .back-button {
+            background-color: #4b5563;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .back-button:hover {
+            background-color: #1f2937;
+        }
+        /* Style for the logo image */
+        #siteLogo {
+            display: block;
+            margin: 0 auto 8px; /* Center and add a little space below */
+            width: 64px; /* Increased size */
+            height: 64px; /* Increased size */
+            border-radius: 8px; /* Optional: adds rounded corners to the image */
+            object-fit: cover; /* Changed to cover to fill the space */
+            padding: 4px; /* Added padding to create a small white border effect */
+            background-color: white; /* Ensures a white background behind the logo */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Optional: subtle shadow for depth */
+        }
+        .footer {
+            margin-top: 32px;
+            padding: 16px 0;
+            text-align: center;
+            color: #6b7280; /* Gray 500 */
+            font-size: 0.875rem; /* text-sm */
+        }
+        .footer-link {
+            color: #ef4444; /* Red 500 for YouTube */
+            font-weight: 600;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+        }
+        .footer-link:hover {
+            color: #dc2626; /* Red 600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    
+
+<div class="container min-h-screen p-4 sm:p-6"> 
+
+<header class="text-center py-6">
+            
+
+<img id="siteLogo" 
+                 src="logo.png" 
+                 alt="UC University Logo"
+                 onerror="this.onerror=null; this.src='https://placehold.co/64x64/f3f4f6/3b82f6?text=UC'">
+
+            <h1 class="text-3xl font-bold text-gray-900">University College</h1>
+            <p class="text-gray-500 mt-2">Everything in Your Hand</p>
+        </header>
+
+        
+
+<div class="flex flex-wrap justify-center gap-2 p-4 mb-4 bg-white rounded-xl shadow-sm">
+            <button class="tab-button px-4 py-2 rounded-full transition duration-300 active" data-institution="Past University">UCJ Resources</button>
+            <button class="tab-button px-4 py-2 rounded-full transition duration-300" data-institution="College of Jaffna">College of Jaffna</button>
+        </div>
+
+        
+
+<div id="levelTabsContainer" class="flex overflow-x-auto whitespace-nowrap gap-2 p-4 mb-4 bg-white rounded-xl shadow-sm hidden">
+            
+
+</div>
+
+        
+
+<div id="backButtonContainer" class="mb-4 hidden p-0 sm:p-0">
+            <button id="backButton" class="back-button flex items-center">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span id="backButtonText">Back</span>
+            </button>
+        </div>
+
+        
+
+<main class="py-4">
+            
+            
+
+<div id="subjectsView">
+                <h2 id="currentTitle" class="text-2xl font-bold mb-6 text-gray-900 text-center">Select an HND Course</h2>
+                <div class="search-bar-container hidden" id="searchContainer">
+                    <input type="text" id="searchInput" placeholder="Search for a subject..."
+                           class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4">
+                </div>
+                <div id="subjectsList" class="card">
+                    
+
+</div>
+                <div id="noResults" class="hidden text-center text-gray-500 mt-8">
+                    <p class="text-lg">No items found for your selection.</p>
+                </div>
+            </div>
+
+            
+
+<div id="resourceOptionsView" class="hidden">
+                <h2 id="resourceOptionsTitle" class="text-2xl font-bold mb-6 text-gray-900 text-center"></h2>
+                <div id="resourceOptionsList" class="card flex flex-col gap-3">
+                    
+
+</div>
+            </div>
+
+            
+
+<div id="documentListView" class="hidden">
+                 <h2 id="documentListTitle" class="text-2xl font-bold text-gray-900 text-center mb-6"></h2>
+                 <div id="documentList" class="card">
+                    
+
+</div>
+                 <div id="noDocuments" class="hidden text-center text-gray-500 mt-8">
+                    <p class="text-lg" id="noDocumentsMessage"></p>
+                </div>
+            </div>
+
+        </main>
+        
+        
+
+<footer class="footer border-t border-gray-200">
+            <p>Creator : Ashen Kavishka</p>
+            
+
+<a href="https://www.youtube.com/channel/UCHsvRbJYn5Z1QzlQRJYhvRQ" 
+               target="_blank" 
+               class="footer-link mt-1">
+                <i class="fab fa-youtube mr-1"></i> 
+                Ashen with Experiments
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // --- State Variables for Navigation ---
+        let selectedInstitution = "Past University";
+        let selectedCourse = null; // New state for selected HND course
+        let selectedSemester = null; // New state for selected Level/Semester
+        let currentSubject = null;
+        let currentResourceType = null;
+
+        const VIEWS = {
+            COURSES: 'courses', // New View: Shows list of HND programs
+            SUBJECTS_LIST: 'subjects_list', // Shows list of subjects for a selected semester
+            RESOURCES: 'resources',
+            DOCUMENTS: 'documents'
+        };
+        let currentPage = VIEWS.COURSES; // Start on the courses list
+
+        // --- DOM Elements ---
+        const levelTabsContainer = document.getElementById('levelTabsContainer');
+        const backButtonContainer = document.getElementById('backButtonContainer');
+        const backButton = document.getElementById('backButton');
+        const backButtonText = document.getElementById('backButtonText');
+
+        const subjectsView = document.getElementById('subjectsView');
+        const subjectsList = document.getElementById('subjectsList');
+        const searchInput = document.getElementById('searchInput');
+        const searchContainer = document.getElementById('searchContainer');
+        const currentTitle = document.getElementById('currentTitle');
+        const noResultsMessage = document.getElementById('noResults');
+
+        const resourceOptionsView = document.getElementById('resourceOptionsView');
+        const resourceOptionsTitle = document.getElementById('resourceOptionsTitle');
+        const resourceOptionsList = document.getElementById('resourceOptionsList');
+
+        const documentListView = document.getElementById('documentListView');
+        const documentListTitle = document.getElementById('documentListTitle');
+        const documentList = document.getElementById('documentList');
+        const noDocuments = document.getElementById('noDocuments');
+        const noDocumentsMessage = document.getElementById('noDocumentsMessage');
+
+        // --- Data Generation ---
+        
+        // --- Core Subject Data ---
+        // User's Mechatronics Subjects
+        const foundationLevelSubjects = [
+            "BASIC WORK SHOP PRACTICE 01 DM03", "BEP DM 10", "BW 01 DM 01", "BW 02 DM 04",
+            "ENGINEERING DRAWING DM 02", "ENGLISH", "ICT", "PNEUMATIC",
+        ];
+        const nvq5Sem1Subjects = [
+            "Applied Electricity", "Applied Electronics", "Engineering Mathematics 1", "Engineering Drawing 1",
+            "English", "ICT", "Safety & Workshop Enviroment", "Workplace Communication Management", 
+            "Workplace Information Management", "Workshop Technology", 
+        ];
+        const nvq5Sem2Subjects = [
+            "Engineering Material", "English", "Hydraulics & Electro Hydraulics", "Pneumatics & Electro pneumatic",
+            "ICT", "Mechatronic System 1", "Plan Work to be Performed at workplace", 
+            "Programmable Logic Controller - PLC",
+        ];
+
+        // Placeholder subjects for other courses
+        const placeholderLevels = {
+            "Foundation Level": ["Mathematics", "Physics", "English", "ICT Basics"],
+            "NVQ Level 5 Sem 1": ["Subject 1 (Theory)", "Subject 2 (Practical)", "Subject 3", "Subject 4", "Subject 5"],
+            "NVQ Level 5 Sem 2": ["Subject 6 (Lab)", "Subject 7", "Subject 8", "Subject 9", "Subject 10"],
+            "NVQ Level 6 Sem 1": ["Advanced Topic A", "Advanced Topic B", "Project Work 1"],
+            "NVQ Level 6 Sem 2": ["Thesis & Viva", "Industrial Practice", "Advanced Topic C"],
+        };
+
+        const HND_COURSES = {
+            "HNDCT": "Construction Technology",
+            "HNDMT": "Mechatronics Technology", 
+            "HNDBST": "Building Services Technology",
+            "HNDPT": "Production Technology",
+            "HNDFT": "Food Technology",
+            "HNDFMT": "Farm Machinery Technology",
+        };
+        const HND_LEVELS = ["Foundation Level", "NVQ Level 5 Sem 1", "NVQ Level 5 Sem 2", "NVQ Level 6 Sem 1", "NVQ Level 6 Sem 2"];
+
+
+        /**
+         * Helper function to generate subjects with mock resources.
+         * You will need to manually update the 'details' array with your actual document links.
+         */
+        function generateSubjects(levelPrefix, subjectNames) {
+            const subjects = [];
+            const titles = subjectNames || ["Placeholder Subject 1", "Placeholder Subject 2"];
+
+            for (let i = 0; i < titles.length; i++) {
+                const subjectName = titles[i];
+                const subjectCode = `${levelPrefix}-${(i + 1).toString().padStart(2, '0')}`;
+                
+                let details = [
+                    // Default placeholders
+                    { 
+                        type: "Past papers", 
+                        docTitle: `${subjectName} Exam Paper (2023/2024)`, 
+                        url: `#${subjectCode}p1` 
+                    },
+                    { 
+                        type: "Lecture Notes", 
+                        docTitle: `${subjectName} Module 1 Slides`, 
+                        url: `#${subjectCode}n1` 
+                    },
+                    { 
+                        type: "Assignments", 
+                        docTitle: `${subjectName} Coursework 1 Brief`, 
+                        url: `#${subjectCode}a1` 
+                    },
+                ];
+
+                // --- START CUSTOMIZING FOR HNDMT FOUNDATION LEVEL ---
+                // We're specifically targeting the first subject of the HNDMT Foundation level (index 0)
+                if (levelPrefix.startsWith('HNDMT0') && i === 0) { 
+                    details = [
+                        { 
+                            type: "Past papers", 
+                            docTitle: "Basic Workshop Final Exam 2024", 
+                            // This link is set for the user's uploaded file
+                            url: "BASIC_WORKSHOP_PAPER.pdf" 
+                        },
+                        { 
+                            type: "Lecture Notes", 
+                            docTitle: "Workshop Safety Procedure Handbook", 
+                            url: "HNDMT_Foundation/Safety_Handbook.pdf" 
+                        },
+                        { 
+                            type: "Assignments", 
+                            docTitle: "Workshop Project 1 Instructions", 
+                            url: `#${subjectCode}a1` 
+                        },
+                    ];
+                } 
+                // --- END CUSTOMIZING FOR HNDMT FOUNDATION LEVEL ---
+                
+                subjects.push({
+                    title: subjectName,
+                    code: subjectCode,
+                    details: details 
+                });
+            }
+            return subjects;
+        }
+
+        // --- Main Data Structure ---
+        const resources = {
+            "Past University": {},
+            "College of Jaffna": {
+                "CJA": { // New nested structure for College of Jaffna, using a placeholder course
+                    "NVQ 6 Sem 1": [
+                        { 
+                            title: "Sub A: Industrial Management", code: "CJA",
+                            details: [
+                                { type: "Past papers", docTitle: "CJA Midterm 2023", url: "#cjam1" },
+                                { type: "Lecture Notes", docTitle: "CJA Syllabus Overview", url: "#cjas1" },
+                            ] 
+                        }
+                    ]
+                }
+            }
+        };
+
+        // Populate the UC Resources (Past University) with HND Courses
+        for (const [courseCode, courseName] of Object.entries(HND_COURSES)) {
+            resources["Past University"][courseCode] = {};
+
+            HND_LEVELS.forEach(level => {
+                let subjects;
+                // Assign appropriate subject lists based on course and level
+                if (courseCode === "HNDMT") {
+                    if (level === "Foundation Level") subjects = foundationLevelSubjects;
+                    else if (level === "NVQ Level 5 Sem 1") subjects = nvq5Sem1Subjects;
+                    else if (level === "NVQ Level 5 Sem 2") subjects = nvq5Sem2Subjects;
+                    else subjects = placeholderLevels[level]; // Use placeholders for NVQ 6 until user provides data
+                } else {
+                    // Populate other courses with generic placeholder data
+                    subjects = placeholderLevels[level];
+                }
+                
+                if (subjects && subjects.length > 0) {
+                    // levelPrefix for generateSubjects: e.g., 'HNDMT0' for Foundation, 'HNDMT1' for NVQ 5 Sem 1
+                    resources["Past University"][courseCode][level] = generateSubjects(courseCode + HND_LEVELS.indexOf(level), subjects);
+                }
+            });
+        }
+
+        // --- Navigation Logic (same as before) ---
+
+        function navigate(page) {
+            currentPage = page;
+            // Hide all content views and controls
+            searchContainer.classList.add('hidden');
+            subjectsView.classList.add('hidden');
+            resourceOptionsView.classList.add('hidden');
+            documentListView.classList.add('hidden');
+            backButtonContainer.classList.add('hidden');
+            levelTabsContainer.classList.add('hidden');
+
+            // Show the appropriate view based on state
+            if (currentPage === VIEWS.COURSES) {
+                subjectsView.classList.remove('hidden');
+                levelTabsContainer.classList.add('hidden');
+                // Updated title text here: "UC Resources" -> "UCJ Resources"
+                currentTitle.textContent = `Select HND Course (${selectedInstitution.replace('Past University', 'UCJ Resources')})`; 
+                showCourses();
+            } else if (currentPage === VIEWS.SUBJECTS_LIST) {
+                subjectsView.classList.remove('hidden');
+                searchContainer.classList.remove('hidden');
+                levelTabsContainer.classList.remove('hidden');
+                backButtonContainer.classList.remove('hidden');
+                backButton.onclick = () => navigate(VIEWS.COURSES); // Go back to courses
+                backButtonText.textContent = `Back to Courses`;
+                currentTitle.textContent = `${selectedCourse} - ${selectedSemester}`;
+                renderSemesterTabs();
+                updateSubjectsList();
+            } else if (currentPage === VIEWS.RESOURCES) {
+                resourceOptionsView.classList.remove('hidden');
+                backButtonContainer.classList.remove('hidden');
+                backButton.onclick = () => showSubjectsForSemester(selectedCourse, selectedSemester, true); // Go back to subject list
+                backButtonText.textContent = `Back to Subjects`;
+                if(currentSubject) {
+                    showResourceOptions(currentSubject, true); 
+                }
+            } else if (currentPage === VIEWS.DOCUMENTS) {
+                documentListView.classList.remove('hidden');
+                backButtonContainer.classList.remove('hidden');
+                backButton.onclick = () => showResourceOptions(currentSubject);
+                backButtonText.textContent = `Back to Resources`;
+                if (currentResourceType) {
+                    showDocumentList(currentResourceType, true);
+                }
+            }
+        }
+
+        // 1. Shows the list of HND courses
+        function showCourses() {
+            selectedCourse = null;
+            subjectsList.innerHTML = '';
+            
+            const courses = resources[selectedInstitution];
+            
+            if (!courses || Object.keys(courses).length === 0) {
+                 subjectsList.innerHTML = '<p class="text-center text-gray-500">No courses available for this institution.</p>';
+                 return;
+            }
+
+            Object.entries(courses).forEach(([code, data]) => {
+                let name = HND_COURSES[code] || code;
+                
+                const courseItem = document.createElement('div');
+                courseItem.classList.add('nav-item', 'bg-blue-50', 'text-blue-700', 'hover:bg-blue-100');
+                courseItem.innerHTML = `
+                    <span class="font-semibold">${code} (${name})</span>
+                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                `;
+                
+                courseItem.addEventListener('click', () => {
+                    selectedCourse = code;
+                    // Automatically select the first available semester/level
+                    const availableSemesters = Object.keys(resources[selectedInstitution][selectedCourse]);
+                    selectedSemester = availableSemesters.length > 0 ? availableSemesters[0] : null;
+                    showSubjectsForSemester(selectedCourse, selectedSemester);
+                });
+                subjectsList.appendChild(courseItem);
+            });
+        }
+
+        // 2. Renders Semester tabs and moves to the Subject List view
+        function renderSemesterTabs() {
+            levelTabsContainer.innerHTML = '';
+            
+            if (!selectedCourse || !resources[selectedInstitution][selectedCourse]) return;
+
+            const semesters = Object.keys(resources[selectedInstitution][selectedCourse]);
+
+            if (!semesters.includes(selectedSemester)) {
+                selectedSemester = semesters[0];
+            }
+
+            semesters.forEach(semester => {
+                const button = document.createElement('button');
+                button.textContent = semester.replace('NVQ Level ', ''); // Shorten the display text
+                button.title = semester;
+                // Added flex-shrink-0 to prevent buttons from shrinking below content on mobile
+                button.classList.add('level-button', 'flex-shrink-0', 'px-4', 'py-2', 'rounded-full', 'bg-gray-200', 'text-sm', 'transition', 'duration-300', 'hover:bg-gray-300', 'text-nowrap', 'overflow-hidden');
+                if (semester === selectedSemester) {
+                    button.classList.add('active');
+                }
+                button.addEventListener('click', () => {
+                    selectedSemester = semester;
+                    document.querySelectorAll('#levelTabsContainer .level-button').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentTitle.textContent = `${selectedCourse} - ${selectedSemester}`;
+                    updateSubjectsList(); // Just refresh the subject list
+                });
+                levelTabsContainer.appendChild(button);
+            });
+        }
+
+        // 3. Shows the subjects list for the selected course/semester
+        function showSubjectsForSemester(courseCode, semesterName, isBackNavigation = false) {
+            selectedCourse = courseCode;
+            selectedSemester = semesterName;
+            searchInput.value = ''; 
+            navigate(VIEWS.SUBJECTS_LIST);
+        }
+
+        // 4. Renders the subjects list based on the current context and search input
+        function updateSubjectsList() {
+            if (!selectedCourse || !selectedSemester || !resources[selectedInstitution][selectedCourse][selectedSemester]) {
+                subjectsList.innerHTML = '';
+                noResultsMessage.classList.remove('hidden');
+                return;
+            }
+            
+            const subjects = resources[selectedInstitution][selectedCourse][selectedSemester];
+            const searchQuery = searchInput.value.toLowerCase();
+            let filteredSubjects = subjects.filter(subject => 
+                subject.title.toLowerCase().includes(searchQuery) || 
+                subject.code.toLowerCase().includes(searchQuery)
+            );
+            
+            // --- Sort subjects alphabetically by title ---
+            filteredSubjects.sort((a, b) => {
+                const titleA = a.title.toLowerCase();
+                const titleB = b.title.toLowerCase();
+                if (titleA < titleB) { return -1; }
+                if (titleA > titleB) { return 1; }
+                return 0;
+            });
+            // ------------------------------------------
+
+            subjectsList.innerHTML = '';
+            if (filteredSubjects.length === 0) {
+                noResultsMessage.classList.remove('hidden');
+                currentTitle.textContent = `${selectedCourse} - ${selectedSemester} (0 Subjects)`;
+            } else {
+                noResultsMessage.classList.add('hidden');
+                currentTitle.textContent = `${selectedCourse} - ${selectedSemester}`;
+                filteredSubjects.forEach(subject => {
+                    const subjectItem = document.createElement('div');
+                    subjectItem.classList.add('nav-item');
+                    const displayTitle = subject.title;
+                    subjectItem.innerHTML = `
+                        <span class="subject-title">${displayTitle}</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    `;
+                    
+                    subjectItem.addEventListener('click', () => showResourceOptions(subject));
+                    subjectsList.appendChild(subjectItem);
+                });
+            }
+        }
+
+        // 5. Shows the three resource options (buttons) for a subject
+        function showResourceOptions(subject, isBackNavigation = false) {
+            currentSubject = subject;
+            resourceOptionsTitle.textContent = subject.title;
+            resourceOptionsList.innerHTML = '';
+
+            const resourceTypes = ["Past papers", "Lecture Notes", "Assignments"];
+            
+            const counts = { "Past papers": 0, "Lecture Notes": 0, "Assignments": 0 };
+            subject.details.forEach(doc => {
+                if (counts.hasOwnProperty(doc.type)) {
+                    counts[doc.type]++;
+                }
+            });
+
+            resourceTypes.forEach(type => {
+                const button = document.createElement('button');
+                button.classList.add('nav-item', 'bg-gray-50', 'rounded-lg', 'shadow-sm', 'hover:shadow-md');
+                button.innerHTML = `
+                    <span>${type}</span>
+                    <span class="text-sm font-normal text-gray-500">${counts[type]} files</span>
+                `;
+                button.addEventListener('click', () => showDocumentList(type));
+                resourceOptionsList.appendChild(button);
+            });
+
+            if (!isBackNavigation) {
+                navigate(VIEWS.RESOURCES);
+            }
+        }
+
+        // 6. Shows the final list of documents for a specific resource type
+        function showDocumentList(resourceType, isBackNavigation = false) { 
+            currentResourceType = resourceType;
+            documentListTitle.textContent = `${resourceType} for ${currentSubject.title}`;
+            documentList.innerHTML = '';
+
+            const documents = currentSubject.details.filter(d => d.type === resourceType);
+
+            if (documents.length === 0) {
+                documentList.innerHTML = '';
+                noDocumentsMessage.textContent = `No ${resourceType.toLowerCase()} found for ${currentSubject.title}.`;
+                noDocuments.classList.remove('hidden');
+            } else {
+                noDocuments.classList.add('hidden');
+                documents.forEach(doc => {
+                    const link = document.createElement('a');
+                    link.href = doc.url;
+                    link.target = "_blank";
+                    link.classList.add('nav-item', 'bg-white', 'text-blue-700', 'font-normal');
+                    
+                    // Check if the URL is a relative path or a hash placeholder
+                    let icon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>`;
+                    if (doc.url.startsWith('#')) {
+                        // Use a placeholder icon if it's not a real link yet
+                         icon = `<svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+                         link.target = "_self"; // Don't open a new tab for hash links
+                    }
+
+                    link.innerHTML = `
+                        <span>${doc.docTitle}</span>
+                        ${icon}
+                    `;
+                    documentList.appendChild(link);
+                });
+            }
+
+            if (!isBackNavigation) {
+                navigate(VIEWS.DOCUMENTS);
+            }
+        }
+
+        // --- Event Listeners and Initial Load (same as before) ---
+
+        // Handler for Institution tabs
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                selectedInstitution = button.dataset.institution;
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                selectedCourse = null;
+                selectedSemester = null;
+                navigate(VIEWS.COURSES); // Fixed: Call navigate to properly reset view state
+            });
+        });
+
+        // Event listener for search input
+        searchInput.addEventListener('input', () => {
+            if (currentPage === VIEWS.SUBJECTS_LIST) {
+                updateSubjectsList();
+            }
+        });
+
+        // Initial setup
+        window.onload = () => {
+            navigate(VIEWS.COURSES); // Fixed: Call navigate to ensure proper initial state and rendering
+        };
+
+    </script>
+
+</body>
+</html>
